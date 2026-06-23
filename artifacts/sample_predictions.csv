@@ -1,3 +1,3 @@
-text,channel,customer_tier,product_area,sentiment_score,account_age_days,predicted_priority,probability_high,probability_low,probability_medium
-Production outage: all users cannot log in. Please respond as soon as possible.,phone,enterprise,login,-0.88,980,high,0.8222,0.0426,0.1352
-Question about updating my profile picture.,web,free,integrations,0.42,120,low,0.0145,0.9596,0.0259
+text,channel,customer_tier,product_area,affected_users,account_age_days,is_production,has_workaround,predicted_priority,confidence,probability_high,probability_low,probability_medium
+Production incident: payment processing returns errors. The issue affects almost all users and no reliable workaround is available.,phone,enterprise,payments,2400,980,True,False,high,0.9841,0.9841,0.0,0.0159
+The customer needs help because an invoice copy is unavailable. Only one user is affected in a non-production environment and a workaround exists.,web,free,billing,1,120,False,True,low,0.9968,0.0,0.9968,0.0032

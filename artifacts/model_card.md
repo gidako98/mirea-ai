@@ -1,18 +1,18 @@
 # Model card
 
-## Purpose
-Predict synthetic support ticket priority: low, medium or high.
+## Назначение
+Классификация приоритета синтетических обращений поддержки: low, medium или high.
 
-## Inputs
-Text, channel, customer tier, product area, sentiment score and account age.
+## Данные
+Синтетические сценарии инцидентов. Связанные перефразировки разделяются по scenario_id, поэтому один сценарий не попадает одновременно в train, validation и test.
 
-## Model
-TF-IDF for text, one-hot encoding for categories, scaling for numeric features, Logistic Regression classifier.
+## Выбранная модель
+`tfidf_structured_logistic_regression`.
 
-## Metrics
-Baseline macro F1: 0.195
+## Качество на неизменяемой test-выборке
+- Accuracy: 0.7197
+- Macro F1: 0.7077
+- Weighted F1: 0.7077
 
-Final model macro F1: 0.9419
-
-## Limitations
-The dataset is synthetic. The model demonstrates an engineering pipeline, not production readiness.
+## Ограничения
+Данные синтетические; перед реальным использованием необходимы проверка на разрешённых реальных данных, анализ смещений и настройка бизнес-порогов.

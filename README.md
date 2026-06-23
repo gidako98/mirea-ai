@@ -1,106 +1,126 @@
-# Итоговый проект по курсу «Инженерия Искусственного Интеллекта»
+# Ticket Priority Triage
 
-## 1. Паспорт проекта
+Итоговый проект по курсу «Инженерия искусственного интеллекта».
 
-- **Название проекта:** Ticket Priority Triage — классификация приоритета обращений в поддержку
-- **Автор:** `Ходеев Евгений Игоревич`
-- **Группа:** `ФВБО-01-22`
-- **Контакт:** `<@legendjeka>`
+- **Автор:** Ходеев Евгений Игоревич
+- **Группа:** ФВБО-01-22
+- **Контакт:** @legendjeka
+- **Репозиторий:** https://github.com/gidako98/mirea-ai/tree/main/project
 
-**Цель проекта:**  
-Построить воспроизводимый учебный ML-проект, который обучает модель классификации приоритета обращений в поддержку и предоставляет минимальный рабочий сервис для демонстрации инференса.
+## 1. Цель и идея
 
-**Краткая идея:**  
-По тексту обращения и нескольким структурированным признакам модель определяет приоритет заявки: `low`, `medium`, `high`. Используются синтетические, не конфиденциальные данные, пайплайн scikit-learn и HTTP-сервис с endpoint'ами `/health` и `/predict`. Проект демонстрирует работу с данными, baseline, улучшенную модель, метрики, артефакты, конфигурацию, тесты и воспроизводимый запуск.
+Проект реализует end-to-end сервис для автоматической предварительной классификации обращений поддержки по приоритету: `low`, `medium` или `high`.
 
----
+Входные данные:
 
-## 2. Структура проекта
+- текст обращения;
+- канал поступления;
+- тариф клиента;
+- зона продукта;
+- число затронутых пользователей;
+- возраст аккаунта;
+- признак production-среды;
+- наличие workaround.
 
-Все файлы проекта размещены внутри папки `project/`, как требуется в задании. В архиве нет кода или материалов проекта вне этой папки.
+Данные полностью синтетические. Метка не выбирается напрямую перед созданием признаков: сначала генерируется сценарий инцидента, затем его приоритет вычисляется по масштабу, типу проблемы, production-контексту и наличию обходного решения. Несколько перефразировок одного сценария объединяются `scenario_id` и всегда попадают только в один split.
+
+## 2. Что реализовано
 
 ```text
 project/
-├── artifacts/              # обученная модель, метрики, model card, примеры предсказаний
-├── configs/                # config.json и .env.example
-├── data/                   # синтетический датасет sample_tickets.csv
-├── examples/               # пример JSON-запроса для инференса
-├── notebooks/              # EDA и эксперименты
-├── src/                    # основной код проекта
-│   ├── config.py           # загрузка конфигурации
-│   ├── data.py             # генерация и валидация данных
-│   ├── evaluate.py         # оценка сохранённой модели
-│   ├── modeling.py         # пайплайн модели и функции предсказания
-│   ├── predict.py          # CLI-инференс
-│   ├── service.py          # HTTP-сервис без Flask/FastAPI
-│   └── train.py            # обучение baseline и финальной модели
-├── tests/                  # pytest-тесты
-├── Dockerfile              # сценарий развёртывания через Docker
-├── README.md               # инструкция по запуску
-├── report.md               # отчёт по проекту
-├── requirements.txt        # зависимости
-├── SECURITY.md             # заметки по безопасности
-└── self-checklist.md       # самопроверка по критериям
+├── artifacts/                  # модель, метрики, таблица экспериментов, графики
+├── configs/                    # config.json и .env.example
+├── data/                       # полный набор и train/validation/test
+├── examples/                   # пример API/CLI-запроса
+├── notebooks/                  # выполненные EDA и experiments notebooks
+├── src/                        # код данных, моделей, обучения, API и визуализации
+├── tests/                      # unit + HTTP smoke tests
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── README.md
+├── report.md
+├── requirements.txt
+├── SECURITY.md
+└── self-checklist.md
 ```
 
----
+Ключевые инженерные решения:
 
-## 3. Требования и установка
+- grouped train/validation/test split без пересечения `scenario_id`;
+- четыре модели: Dummy, Naive Bayes, text-only Logistic Regression, full Logistic Regression;
+- выбор модели только по validation Macro F1;
+- единственная итоговая оценка выбранной модели на held-out test;
+- FastAPI с `/health`, `/predict`, `/metrics` и Swagger UI `/docs`;
+- строгая Pydantic-валидация запросов;
+- логи request ID, status и latency без записи текста обращения;
+- Dockerfile, `.dockerignore`, конфиги и переменные окружения;
+- тестирование реальных HTTP endpoints через `TestClient`.
 
-### 3.1. Требования
+## 3. Установка
 
-- Python `>= 3.11` рекомендуется; Dockerfile использует `python:3.11-slim`.
-- Системные зависимости не требуются.
-- Docker опционален.
+Рекомендуется Python 3.11.
 
-### 3.2. Установка окружения
+### Git Bash
 
 ```bash
-cd project
+cd /c/Dev/mirea-ai/project
 python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# Linux / macOS
-source .venv/bin/activate
-
+source .venv/Scripts/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
----
+### PowerShell
 
-## 4. Как запустить проект
-
-### 4.1. Сгенерировать данные
-
-В репозитории уже есть `data/sample_tickets.csv`. При необходимости его можно пересоздать:
-
-```bash
-python -m src.data --output data/sample_tickets.csv --rows 600 --seed 42
+```powershell
+cd C:\Dev\mirea-ai\project
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### 4.2. Запустить обучение модели
+## 4. Полное воспроизведение
+
+Все команды выполняются из папки `project/`.
 
 ```bash
+python -m src.data --config configs/config.json --force
 python -m src.train --config configs/config.json
+python -m src.eda --config configs/config.json
+python -m src.visualize_results --config configs/config.json
+pytest -q
 ```
 
-После запуска появятся/обновятся:
+Результат обучения сохраняется в:
 
-- `artifacts/model.joblib` — финальная модель;
-- `artifacts/metrics.json` — метрики baseline и финальной модели;
-- `artifacts/model_card.md` — краткое описание модели.
+- `artifacts/model.joblib`;
+- `artifacts/model_metadata.json`;
+- `artifacts/metrics.json`;
+- `artifacts/experiment_results.csv`;
+- `artifacts/figures/`.
 
-Текущие результаты на отложенной выборке:
+## 5. Результаты
+
+Validation-эксперименты:
 
 | Модель | Accuracy | Macro F1 |
 |---|---:|---:|
-| Baseline: most frequent class | 0.4133 | 0.1950 |
-| Final: TF-IDF + OneHot + Logistic Regression | 0.9400 | 0.9419 |
+| Dummy most frequent | 0.3333 | 0.1667 |
+| TF-IDF + Naive Bayes | 0.5750 | 0.5606 |
+| TF-IDF + Logistic Regression | 0.7500 | 0.7217 |
+| TF-IDF + structured features + Logistic Regression | **0.7750** | **0.7744** |
 
-### 4.3. Запустить CLI-предсказание
+Выбрана последняя модель. После переобучения на `train + validation` она получила на изолированной test-выборке:
+
+- Accuracy: **0.7197**;
+- Macro F1: **0.7077**;
+- Weighted F1: **0.7077**.
+
+Test-метрика ниже validation-метрики, что ожидаемо при проверке на новых сценариях. Это существенно честнее прежней оценки на случайно перемешанных повторяющихся формулировках.
+
+## 6. CLI-предсказание
 
 ```bash
 python -m src.predict \
@@ -108,164 +128,98 @@ python -m src.predict \
   --output artifacts/sample_predictions.csv
 ```
 
-### 4.4. Запустить сервис
-
-Сервис реализован на стандартной библиотеке Python (`http.server`), без Flask/FastAPI. Это сохраняет минимальный стек и одновременно выполняет требование проекта про сервис, `/health` и `/predict`.
+## 7. Запуск API
 
 ```bash
 python -m src.service --config configs/config.json
 ```
 
-По умолчанию сервис запускается на порту `8000`.
+После запуска:
 
-Проверка работоспособности:
+- Swagger UI: http://127.0.0.1:8000/docs
+- OpenAPI: http://127.0.0.1:8000/openapi.json
+- Health-check: http://127.0.0.1:8000/health
+- Runtime metrics: http://127.0.0.1:8000/metrics
+
+### Git Bash: проверка API
 
 ```bash
 curl http://127.0.0.1:8000/health
-```
 
-Пример запроса к `/predict`:
-
-```bash
 curl -X POST http://127.0.0.1:8000/predict \
   -H "Content-Type: application/json" \
   -d @examples/sample_input.json
+
+curl http://127.0.0.1:8000/metrics
 ```
 
-Формат входа для одного объекта:
+### PowerShell: проверка API
+
+```powershell
+curl.exe http://127.0.0.1:8000/health
+
+curl.exe -X POST http://127.0.0.1:8000/predict `
+  -H "Content-Type: application/json" `
+  -d "@examples/sample_input.json"
+
+curl.exe http://127.0.0.1:8000/metrics
+```
+
+Пример ответа `/predict`:
 
 ```json
 {
-  "text": "Production outage: all users cannot log in.",
-  "channel": "phone",
-  "customer_tier": "enterprise",
-  "product_area": "login",
-  "sentiment_score": -0.88,
-  "account_age_days": 980
-}
-```
-
-Формат ответа:
-
-```json
-{
-  "count": 1,
+  "count": 2,
+  "model_version": "tfidf_structured_logistic_regression-...",
   "predictions": [
     {
       "priority": "high",
-      "probabilities": {
-        "high": 0.82,
-        "low": 0.04,
-        "medium": 0.14
-      }
+      "confidence": 0.91,
+      "probabilities": {"high": 0.91, "low": 0.01, "medium": 0.08}
     }
   ]
 }
 ```
 
-### 4.5. Запустить через Docker
+Числа зависят от входа, но формат стабилен.
+
+## 8. Docker
 
 ```bash
 docker build -t ticket-priority-triage .
-docker run -p 8000:8000 ticket-priority-triage
+docker run --rm -p 8000:8000 ticket-priority-triage
 ```
 
----
-
-## 5. Данные
-
-Источник данных — синтетическая генерация в `src/data.py`. Реальные персональные данные, конфиденциальные обращения и секреты не используются.
-
-Файл `data/sample_tickets.csv` содержит 600 строк и следующие признаки:
-
-- `text` — текст обращения;
-- `channel` — канал обращения: `email`, `chat`, `phone`, `web`;
-- `customer_tier` — тариф клиента: `free`, `standard`, `premium`, `enterprise`;
-- `product_area` — зона продукта;
-- `sentiment_score` — числовая оценка тональности от -1 до 1;
-- `account_age_days` — возраст аккаунта в днях;
-- `priority` — целевая переменная: `low`, `medium`, `high`.
-
-В данных специально добавлен небольшой шум разметки, чтобы задача не была идеально простой.
-
----
-
-## 6. Тесты
-
-Запуск тестов:
+## 9. Тесты
 
 ```bash
-pytest tests
+pytest -q
 ```
 
-Проверяются:
+Тесты проверяют:
 
-- схема и классы синтетических данных;
-- обучение baseline и финальной модели;
-- качество финальной модели относительно baseline;
-- CLI/API-логика предсказаний;
-- нормализация JSON-пayload для сервиса.
+- разнообразие синтетических данных;
+- отсутствие scenario leakage;
+- преимущество модели над baseline на новых сценариях;
+- корректный inference;
+- создание артефактов;
+- оценку именно на `data/test.csv`;
+- `/health`, `/predict`, `/metrics`, `/docs` и ошибки валидации.
 
----
+## 10. Демонстрация на защите
 
-## 7. Демонстрация на защите
+1. Показать `artifacts/figures/target_distribution.png` и grouped split.
+2. Открыть `artifacts/experiment_results.csv` и объяснить выбор модели.
+3. Запустить `pytest -q`.
+4. Запустить сервис.
+5. Открыть `/docs`.
+6. Выполнить запросы `/health`, `/predict`, `/metrics`.
+7. Показать, что в ответе есть `model_version`, вероятности и confidence.
 
-План демонстрации:
+## 11. Ограничения
 
-1. Показать структуру проекта: `src/`, `data/`, `notebooks/`, `artifacts/`, `tests/`.
-2. Открыть `notebooks/01_eda.ipynb` и показать распределение классов и основные признаки.
-3. Запустить обучение:
-
-   ```bash
-   python -m src.train --config configs/config.json
-   ```
-
-4. Показать сравнение baseline и финальной модели в `artifacts/metrics.json`.
-5. Запустить сервис:
-
-   ```bash
-   python -m src.service --config configs/config.json
-   ```
-
-6. Проверить:
-
-   ```bash
-   curl http://127.0.0.1:8000/health
-   curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @examples/sample_input.json
-   ```
-
----
-
-## 8. Ограничения и дальнейшая работа
-
-Ограничения текущей версии:
-
-- данные синтетические, поэтому качество не переносится напрямую на реальные обращения;
-- модель решает только задачу классификации приоритета;
-- нет авторизации и постоянного хранения запросов;
-- сервис предназначен для демонстрации инженерного пайплайна, а не для промышленной эксплуатации.
-
-Возможные улучшения:
-
-- заменить синтетику открытым реальным датасетом поддержки;
-- добавить мониторинг распределения входных признаков;
-- добавить версионирование моделей;
-- расширить набор экспериментов и подобрать гиперпараметры через cross-validation;
-- добавить более строгую валидацию входных данных.
-
----
-
-## 9. Оценка проекта по чеклисту
-
-Проект закрывает 10/10 пунктов самопроверки из `self-checklist.md`:
-
-- сервис запускается;
-- `/predict` использует реальную модель;
-- есть EDA и эксперименты;
-- есть baseline и улучшенная модель;
-- код вынесен в `src/`;
-- есть Dockerfile;
-- есть `.env.example`, секретов нет;
-- есть логи и `/health`;
-- выбор модели обоснован в отчёте;
-- README и отчёт описывают демонстрацию.
+- данные синтетические и не подтверждают готовность к реальной эксплуатации;
+- средний класс сложнее отделить от соседних классов;
+- нет авторизации, rate limiting и внешнего мониторинга;
+- runtime-метрики хранятся только в памяти процесса;
+- трансформер не включён, чтобы проект оставался полностью автономным и воспроизводимым без загрузки внешних весов.

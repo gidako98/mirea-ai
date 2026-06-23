@@ -1,20 +1,24 @@
 {
   "items": [
     {
-      "text": "Production outage: all users cannot log in. Please respond as soon as possible.",
+      "text": "Production incident: payment processing returns errors. The issue affects almost all users and no reliable workaround is available.",
       "channel": "phone",
       "customer_tier": "enterprise",
-      "product_area": "login",
-      "sentiment_score": -0.88,
-      "account_age_days": 980
+      "product_area": "payments",
+      "affected_users": 2400,
+      "account_age_days": 980,
+      "is_production": true,
+      "has_workaround": false
     },
     {
-      "text": "Question about updating my profile picture.",
+      "text": "The customer needs help because an invoice copy is unavailable. Only one user is affected in a non-production environment and a workaround exists.",
       "channel": "web",
       "customer_tier": "free",
-      "product_area": "integrations",
-      "sentiment_score": 0.42,
-      "account_age_days": 120
+      "product_area": "billing",
+      "affected_users": 1,
+      "account_age_days": 120,
+      "is_production": false,
+      "has_workaround": true
     }
   ]
 }

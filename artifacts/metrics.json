@@ -1,84 +1,366 @@
 {
-  "dataset_rows": 600,
-  "target_distribution": {
-    "medium": 247,
-    "low": 228,
-    "high": 125
-  },
-  "baseline": {
-    "accuracy": 0.4133,
-    "macro_f1": 0.195,
-    "classification_report": {
-      "high": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1-score": 0.0,
-        "support": 31.0
-      },
-      "low": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1-score": 0.0,
-        "support": 57.0
-      },
-      "medium": {
-        "precision": 0.41333333333333333,
-        "recall": 1.0,
-        "f1-score": 0.5849056603773585,
-        "support": 62.0
-      },
-      "accuracy": 0.41333333333333333,
-      "macro avg": {
-        "precision": 0.13777777777777778,
-        "recall": 0.3333333333333333,
-        "f1-score": 0.19496855345911948,
-        "support": 150.0
-      },
-      "weighted avg": {
-        "precision": 0.17084444444444444,
-        "recall": 0.41333333333333333,
-        "f1-score": 0.24176100628930816,
-        "support": 150.0
+  "project": "ticket-priority-triage",
+  "random_state": 42,
+  "split_summary": {
+    "full": {
+      "rows": 840,
+      "scenarios": 210,
+      "target_distribution": {
+        "low": 280,
+        "medium": 280,
+        "high": 280
+      }
+    },
+    "train": {
+      "rows": 588,
+      "scenarios": 147,
+      "target_distribution": {
+        "medium": 196,
+        "low": 196,
+        "high": 196
+      }
+    },
+    "validation": {
+      "rows": 120,
+      "scenarios": 30,
+      "target_distribution": {
+        "medium": 40,
+        "low": 40,
+        "high": 40
+      }
+    },
+    "test": {
+      "rows": 132,
+      "scenarios": 33,
+      "target_distribution": {
+        "high": 44,
+        "low": 44,
+        "medium": 44
       }
     }
   },
-  "final_model": {
-    "accuracy": 0.94,
-    "macro_f1": 0.9419,
-    "classification_report": {
-      "high": {
-        "precision": 1.0,
-        "recall": 0.9032258064516129,
-        "f1-score": 0.9491525423728814,
-        "support": 31.0
+  "leakage_checks": {
+    "train_validation_overlap": 0,
+    "train_test_overlap": 0,
+    "validation_test_overlap": 0
+  },
+  "validation_experiments": {
+    "dummy_most_frequent": {
+      "accuracy": 0.3333,
+      "macro_f1": 0.1667,
+      "weighted_f1": 0.1667,
+      "prediction_time_ms": 2.724,
+      "mean_prediction_time_ms": 0.0227,
+      "classification_report": {
+        "low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 40.0
+        },
+        "medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 40.0
+        },
+        "high": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.5,
+          "support": 40.0
+        },
+        "accuracy": 0.3333333333333333,
+        "macro avg": {
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.16666666666666666,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.1111111111111111,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.16666666666666666,
+          "support": 120.0
+        }
       },
-      "low": {
-        "precision": 0.9636363636363636,
-        "recall": 0.9298245614035088,
-        "f1-score": 0.9464285714285714,
-        "support": 57.0
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "fit_time_seconds": 0.0111
+    },
+    "tfidf_naive_bayes": {
+      "accuracy": 0.575,
+      "macro_f1": 0.5606,
+      "weighted_f1": 0.5606,
+      "prediction_time_ms": 4.171,
+      "mean_prediction_time_ms": 0.0348,
+      "classification_report": {
+        "low": {
+          "precision": 0.7254901960784313,
+          "recall": 0.925,
+          "f1-score": 0.8131868131868132,
+          "support": 40.0
+        },
+        "medium": {
+          "precision": 0.37777777777777777,
+          "recall": 0.425,
+          "f1-score": 0.4,
+          "support": 40.0
+        },
+        "high": {
+          "precision": 0.625,
+          "recall": 0.375,
+          "f1-score": 0.46875,
+          "support": 40.0
+        },
+        "accuracy": 0.575,
+        "macro avg": {
+          "precision": 0.5760893246187364,
+          "recall": 0.5750000000000001,
+          "f1-score": 0.5606456043956044,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.5760893246187364,
+          "recall": 0.575,
+          "f1-score": 0.5606456043956044,
+          "support": 120.0
+        }
       },
-      "medium": {
-        "precision": 0.8955223880597015,
-        "recall": 0.967741935483871,
-        "f1-score": 0.9302325581395349,
-        "support": 62.0
+      "confusion_matrix": [
+        [
+          37,
+          3,
+          0
+        ],
+        [
+          14,
+          17,
+          9
+        ],
+        [
+          0,
+          25,
+          15
+        ]
+      ],
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "fit_time_seconds": 0.018
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.75,
+      "macro_f1": 0.7217,
+      "weighted_f1": 0.7217,
+      "prediction_time_ms": 4.514,
+      "mean_prediction_time_ms": 0.0376,
+      "classification_report": {
+        "low": {
+          "precision": 0.7407407407407407,
+          "recall": 1.0,
+          "f1-score": 0.851063829787234,
+          "support": 40.0
+        },
+        "medium": {
+          "precision": 0.75,
+          "recall": 0.375,
+          "f1-score": 0.5,
+          "support": 40.0
+        },
+        "high": {
+          "precision": 0.7608695652173914,
+          "recall": 0.875,
+          "f1-score": 0.813953488372093,
+          "support": 40.0
+        },
+        "accuracy": 0.75,
+        "macro avg": {
+          "precision": 0.7505367686527107,
+          "recall": 0.75,
+          "f1-score": 0.7216724393864423,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.7505367686527106,
+          "recall": 0.75,
+          "f1-score": 0.7216724393864423,
+          "support": 120.0
+        }
       },
-      "accuracy": 0.94,
-      "macro avg": {
-        "precision": 0.9530529172320218,
-        "recall": 0.9335974344463308,
-        "f1-score": 0.9419378906469958,
-        "support": 150.0
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          14,
+          15,
+          11
+        ],
+        [
+          0,
+          5,
+          35
+        ]
+      ],
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "fit_time_seconds": 0.0296
+    },
+    "tfidf_structured_logistic_regression": {
+      "accuracy": 0.775,
+      "macro_f1": 0.7744,
+      "weighted_f1": 0.7744,
+      "prediction_time_ms": 6.557,
+      "mean_prediction_time_ms": 0.0546,
+      "classification_report": {
+        "low": {
+          "precision": 0.6792452830188679,
+          "recall": 0.9,
+          "f1-score": 0.7741935483870968,
+          "support": 40.0
+        },
+        "medium": {
+          "precision": 0.696969696969697,
+          "recall": 0.575,
+          "f1-score": 0.6301369863013698,
+          "support": 40.0
+        },
+        "high": {
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1-score": 0.918918918918919,
+          "support": 40.0
+        },
+        "accuracy": 0.775,
+        "macro avg": {
+          "precision": 0.7920716599961883,
+          "recall": 0.775,
+          "f1-score": 0.7744164845357951,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.7920716599961882,
+          "recall": 0.775,
+          "f1-score": 0.7744164845357951,
+          "support": 120.0
+        }
       },
-      "weighted avg": {
-        "precision": 0.9429977385798282,
-        "recall": 0.94,
-        "f1-score": 0.9402971732642603,
-        "support": 150.0
-      }
+      "confusion_matrix": [
+        [
+          36,
+          4,
+          0
+        ],
+        [
+          17,
+          23,
+          0
+        ],
+        [
+          0,
+          6,
+          34
+        ]
+      ],
+      "labels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "fit_time_seconds": 0.0524
     }
   },
-  "selected_model": "tfidf_onehot_numeric_logistic_regression",
-  "selection_reason": "Final model has higher macro F1 than the majority-class baseline while remaining interpretable and fast."
+  "selected_model": "tfidf_structured_logistic_regression",
+  "selection_rule": "Highest validation macro F1; prediction latency is used as a tie-breaker.",
+  "test_metrics": {
+    "accuracy": 0.7197,
+    "macro_f1": 0.7077,
+    "weighted_f1": 0.7077,
+    "prediction_time_ms": 7.528,
+    "mean_prediction_time_ms": 0.057,
+    "classification_report": {
+      "low": {
+        "precision": 0.7954545454545454,
+        "recall": 0.7954545454545454,
+        "f1-score": 0.7954545454545454,
+        "support": 44.0
+      },
+      "medium": {
+        "precision": 0.6060606060606061,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.5194805194805194,
+        "support": 44.0
+      },
+      "high": {
+        "precision": 0.7272727272727273,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.8080808080808081,
+        "support": 44.0
+      },
+      "accuracy": 0.7196969696969697,
+      "macro avg": {
+        "precision": 0.7095959595959597,
+        "recall": 0.7196969696969697,
+        "f1-score": 0.7076719576719577,
+        "support": 132.0
+      },
+      "weighted avg": {
+        "precision": 0.7095959595959597,
+        "recall": 0.7196969696969697,
+        "f1-score": 0.7076719576719576,
+        "support": 132.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        35,
+        9,
+        0
+      ],
+      [
+        9,
+        20,
+        15
+      ],
+      [
+        0,
+        4,
+        40
+      ]
+    ],
+    "labels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "model_version": "tfidf_structured_logistic_regression-157efe7e3e3a"
 }

@@ -1,5 +1,4 @@
-# Configuration
+# Конфигурация
 
-`config.json` contains reproducible project settings: paths, train/test split, random seed, service port and model hyperparameters.
-
-`configs/.env.example` lists optional environment variables for local service runs. Real `.env` files are intentionally ignored and must not be committed.
+`config.json` содержит пути к данным и артефактам, параметры генерации данных, модели и HTTP-сервиса.
+Параметры запуска сервиса можно переопределять переменными окружения из `.env.example` без изменения кода.

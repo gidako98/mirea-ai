@@ -1,0 +1,5 @@
+model,accuracy,macro_f1,weighted_f1,fit_time_seconds,prediction_time_ms,mean_prediction_time_ms
+tfidf_structured_logistic_regression,0.775,0.7744,0.7744,0.0524,6.557,0.0546
+tfidf_logistic_regression,0.75,0.7217,0.7217,0.0296,4.514,0.0376
+tfidf_naive_bayes,0.575,0.5606,0.5606,0.018,4.171,0.0348
+dummy_most_frequent,0.3333,0.1667,0.1667,0.0111,2.724,0.0227
