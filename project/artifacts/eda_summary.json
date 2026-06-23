@@ -1,0 +1,30 @@
+{
+  "rows": 840,
+  "scenarios": 210,
+  "missing_values": {
+    "ticket_id": 0,
+    "scenario_id": 0,
+    "text": 0,
+    "channel": 0,
+    "customer_tier": 0,
+    "product_area": 0,
+    "affected_users": 0,
+    "account_age_days": 0,
+    "is_production": 0,
+    "has_workaround": 0,
+    "priority": 0
+  },
+  "duplicate_texts": 5,
+  "unique_texts": 835,
+  "target_distribution": {
+    "low": 280,
+    "medium": 280,
+    "high": 280
+  },
+  "text_length_words": {
+    "mean": 38.36,
+    "median": 38.0,
+    "min": 30,
+    "max": 49
+  }
+}

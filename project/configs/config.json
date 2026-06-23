@@ -1,18 +1,36 @@
 {
   "project_name": "ticket-priority-triage",
   "random_state": 42,
-  "target_column": "priority",
-  "data_path": "data/sample_tickets.csv",
-  "model_path": "artifacts/model.joblib",
-  "metrics_path": "artifacts/metrics.json",
-  "test_size": 0.25,
-  "service": {
-    "host": "0.0.0.0",
-    "port": 8000
+  "data": {
+    "scenarios_per_class": 70,
+    "variants_per_scenario": 4,
+    "validation_size": 0.15,
+    "test_size": 0.15,
+    "paths": {
+      "full": "data/sample_tickets.csv",
+      "train": "data/train.csv",
+      "validation": "data/validation.csv",
+      "test": "data/test.csv"
+    }
+  },
+  "artifacts": {
+    "model_path": "artifacts/model.joblib",
+    "metrics_path": "artifacts/metrics.json",
+    "experiments_path": "artifacts/experiment_results.csv",
+    "metadata_path": "artifacts/model_metadata.json",
+    "eda_summary_path": "artifacts/eda_summary.json",
+    "figures_dir": "artifacts/figures"
   },
   "model": {
-    "max_text_features": 3000,
-    "logistic_regression_C": 2.0,
-    "max_iter": 1000
+    "max_text_features": 5000,
+    "naive_bayes_alpha": 0.6,
+    "text_logistic_C": 1.0,
+    "full_logistic_C": 1.5,
+    "max_iter": 1200
+  },
+  "service": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "max_batch_size": 100
   }
 }

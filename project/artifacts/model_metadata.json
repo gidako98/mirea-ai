@@ -1,0 +1,23 @@
+{
+  "model_version": "tfidf_structured_logistic_regression-157efe7e3e3a",
+  "selected_model": "tfidf_structured_logistic_regression",
+  "model_sha256": "157efe7e3e3ae964b3badeea0eb470f73928bc135356fd9e092bec7bf9c7d447",
+  "features": [
+    "text",
+    "channel",
+    "customer_tier",
+    "product_area",
+    "affected_users",
+    "account_age_days",
+    "is_production",
+    "has_workaround"
+  ],
+  "classes": [
+    "high",
+    "low",
+    "medium"
+  ],
+  "training_rows": 708,
+  "test_rows": 132,
+  "config_path": "configs/config.json"
+}

@@ -1,11 +1,9 @@
-# Source code
+# Модули
 
-Main entry points:
-
-- `python -m src.data` — generate synthetic data;
-- `python -m src.train` — train baseline and final model, save artifacts;
-- `python -m src.evaluate` — evaluate saved model;
-- `python -m src.predict` — run CLI inference;
-- `python -m src.service` — run HTTP service with `/health` and `/predict`.
-
-The service is implemented using Python standard library `http.server`, not Flask/FastAPI. This keeps the dependency list small while still satisfying the service requirements.
+- `data.py` — синтетические сценарии и grouped train/validation/test split;
+- `modeling.py` — четыре модели, метрики и inference;
+- `train.py` — эксперименты, выбор модели, test-оценка и сохранение артефактов;
+- `evaluate.py` — повторная оценка только на `data/test.csv`;
+- `predict.py` — CLI-предсказание;
+- `service.py` — FastAPI, `/health`, `/predict`, `/metrics`, Swagger `/docs`;
+- `eda.py`, `visualize_results.py` — воспроизводимые рисунки.
